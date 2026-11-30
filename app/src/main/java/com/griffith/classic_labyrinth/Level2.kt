@@ -22,7 +22,7 @@ object Level2 {
         // Cover the whole corridor from top wall to bottom wall
         val corridorHeight = bottomWallY - topWallY
         val trapCenter = Offset(screenWidth * 0.5f, (topWallY + bottomWallY) / 2f)
-        val trapRadius = corridorHeight * 0.90f
+        val trapRadius = corridorHeight * 0.15f
 
         // Top horizontal wall
         drawScope.drawLine(
@@ -87,7 +87,7 @@ object Level2 {
         val finishLineX = screenWidth - 220f
         val corridorHeight = bottomWallY - topWallY
         val trapCenter = Offset(screenWidth * 0.5f, (topWallY + bottomWallY) / 2f)
-        val trapRadius = corridorHeight * 0.40f
+        val trapRadius = corridorHeight * 0.10f
 
         // Restrict ball between top and bottom walls
         if (ballY - radius < topWallY) {
