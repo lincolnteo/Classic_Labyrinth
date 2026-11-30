@@ -59,7 +59,7 @@ class SettingsActivity : ComponentActivity(), SensorEventListener {
         sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI)
     }
 
-    // pause music when app is minimize, but keep playing if switching between activities
+    // pause music when app is minimized, but keep playing if switching between activities
     override fun onPause() {
         super.onPause()
         sensorManager.unregisterListener(this)

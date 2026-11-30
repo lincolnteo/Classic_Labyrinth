@@ -134,16 +134,6 @@ fun ShopScreen() {
         ), label = "blinkAlpha"
     )
 
-    // Sync selected category with scroll position
-    LaunchedEffect(listState) {
-        snapshotFlow { listState.firstVisibleItemIndex }.collect { index ->
-            val firstVisibleItem = allShopItems.getOrNull(index)
-            if (firstVisibleItem != null) {
-                selectedCategory = firstVisibleItem.category
-            }
-        }
-    }
-
     // Load bought skin IDs, prices, and player settings thru csvManager
     // get all skin IDs that are =true
     val boughtIds =
