@@ -1,5 +1,5 @@
 // Lincoln Teo Ming Kern - 3122215
-// github repo: https://github.com/lincolnteo/Classic_Labyrinth
+// GitHub repo: https://github.com/lincolnteo/Classic_Labyrinth
 package com.griffith.classic_labyrinth
 
 import android.os.Bundle
@@ -48,8 +48,8 @@ class GameActivity : ComponentActivity(), SensorEventListener {
     // Ball position and speed
     private var ballX by mutableFloatStateOf(300f)
     private var ballY by mutableFloatStateOf(500f)
-    private var speedX = 0f
-    private var speedY = 0f
+    private var upDownSpeedX = 0f
+    private var leftRightSpeedY = 0f
 
     // Screen size
     private var screenWidth = 0f
@@ -150,7 +150,7 @@ class GameActivity : ComponentActivity(), SensorEventListener {
                 // go to pause menu
                 if (isGamePaused) {
                     InGameMenuOverlay(
-                        onResume = { // pasue game
+                        onResume = { // pause game
                             isGamePaused = false 
                         },
                         onSettings = { // go to setting explicit
@@ -180,50 +180,50 @@ class GameActivity : ComponentActivity(), SensorEventListener {
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null || isGamePaused || hasWon || hasLost) return
 
-        // In landscape mode the phone physical axes are rotated 90 degrees relative to the screen.
-        // The phone Y-axis (values[1]) becomes the screen Left/Right.
-        // The phone X-axis (values[0]) becomes the screen Up/Down.
-        val tiltLeftRight = event.values[1] - CalibrationManager.offsetX
-        val tiltUpDown = event.values[0] - CalibrationManager.offsetY
+        // The phone Y-axis (values[0]) becomes the screen Left/Right.
+        // The phone X-axis (values[1]) becomes the screen Up/Down.
+        val tiltLeftRight = event.values[0] - CalibrationManager.offsetY
+        val tiltUpDown = event.values[1] - CalibrationManager.offsetX
 
         // Adjust speed based on the tilt.
         // Tilting Right positive Y should increase speedX (move right)
         // Tilting Down positiveX should increase speedY (move down)
-        speedX += tiltLeftRight
-        speedY += tiltUpDown
+        leftRightSpeedY += tiltLeftRight
+        upDownSpeedX += tiltUpDown
 
-        // Adjust speed based on sensitivity setting
-        speedX *= CalibrationManager.sensitivity
-        speedY *= CalibrationManager.sensitivity
+        // Adjust speed based on sensitivity
+        // setting
+        upDownSpeedX *= CalibrationManager.sensitivity
+        leftRightSpeedY *= CalibrationManager.sensitivity
 
         // Move the ball
-        ballX +=  speedX
-        ballY +=  speedY
+        ballX += upDownSpeedX
+        ballY += leftRightSpeedY
 
         // Don't let ball pass left wall
         if (ballX - radius < 0f) {
             ballX = radius
-            speedX = 0f
+            upDownSpeedX = 0f
         }
 
         // Don't let ball pass right wall
         if (ballX + radius > screenWidth) {
             ballX = screenWidth - radius
-            speedX = 0f
+            upDownSpeedX = 0f
         }
 
         // Don't let ball pass top wall
         if (ballY - radius < 0f) {
             ballY = radius
-            speedY = 0f
+            leftRightSpeedY = 0f
         }
 
         // Don't let ball pass bottom wall
         if (ballY + radius > screenHeight) {
             ballY = screenHeight - radius
-            speedY = 0f
+            leftRightSpeedY = 0f
         }
-        // Level-specific boundary limits and win condition checks
+        // Level specific boundary limits and win condition checks
         if (screenHeight > 0f) {
             when (currentLevelId) {
                 1 -> Level1.updatePhysics(
@@ -236,7 +236,7 @@ class GameActivity : ComponentActivity(), SensorEventListener {
                     hasWon = hasWon,
                     startTimeMillis = startTimeMillis,
                     onUpdateY = { ballY = it },
-                    onStopY = { speedY = 0f },
+                    onStopY = { leftRightSpeedY = 0f },
                     onWinState = { hasWon = true }
                 )
                 2 -> Level2.updatePhysics(
@@ -250,7 +250,7 @@ class GameActivity : ComponentActivity(), SensorEventListener {
                     hasLost = hasLost,
                     startTimeMillis = startTimeMillis,
                     onUpdateY = { ballY = it },
-                    onStopY = { speedY = 0f },
+                    onStopY = { leftRightSpeedY = 0f },
                     onWinState = { hasWon = true },
                     onLossState = { hasLost = true }
                 )
@@ -265,9 +265,7 @@ class GameActivity : ComponentActivity(), SensorEventListener {
                     hasLost = hasLost,
                     startTimeMillis = startTimeMillis,
                     onUpdateX = { ballX = it },
-                    onUpdateY = { ballY = it },
-                    onStopX = { speedX = 0f },
-                    onStopY = { speedY = 0f },
+                    onStopX = { upDownSpeedX = 0f },
                     onWinState = { hasWon = true },
                     onLossState = { hasLost = true }
                 )

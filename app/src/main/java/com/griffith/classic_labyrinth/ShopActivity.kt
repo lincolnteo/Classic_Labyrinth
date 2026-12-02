@@ -100,8 +100,6 @@ val allShopItems = listOf(
     ShopItem(31, "Polished Gold", R.drawable.shop_metals_polishedgold, "Metals"),
     ShopItem(32, "Rusty Iron", R.drawable.shop_metals_rustyiron, "Metals")
 )
-
-@Preview
 @Composable
 fun ShopScreen() {
     // Get context and cast to Activity so we can use activity?.finish() to close the screen

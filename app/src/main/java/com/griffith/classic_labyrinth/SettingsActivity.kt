@@ -14,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -76,10 +75,8 @@ class SettingsActivity : ComponentActivity(), SensorEventListener {
     // not used, required if using Sensor event listener
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }
-
-@Preview
 @Composable
-// callback
+// callback to get calibration
 fun SettingsScreen(onCalibrate: () -> Unit = {}) {
 
     // Get context and cast to Activity so we can use activity?.finish() to close the screen

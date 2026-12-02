@@ -77,7 +77,6 @@ object Level3 {
             radius = trapRadius * 0.8f,
             center = trapCenter
         )
-
         // Finish line green line
         drawScope.drawLine(
             color = Color.Green,
@@ -98,10 +97,8 @@ object Level3 {
         hasWon: Boolean,// Current win status flag
         hasLost: Boolean, // Current loss status flag
         startTimeMillis: Long,// Timestamp when level started (for timer calculation)
-        onUpdateX: (Float) -> Unit,
-        onUpdateY: (Float) -> Unit,// Callback to clamp ball Y position on wall collision
+        onUpdateX: (Float) -> Unit,// Callback to clamp ball X position on wall collision
         onStopX: () -> Unit,// Callback to zero out vertical speed on wall hit
-        onStopY: () -> Unit,// Callback to zero out vertical speed on wall hit
         onWinState: () -> Unit, // Callback to lock victory state when crossing finish line
         onLossState: () -> Unit // Callback to lock loss state when falling in trap
     ) {
@@ -109,31 +106,16 @@ object Level3 {
 
         val wall1X = screenWidth * 0.32f
         val wall1Bottom = screenHeight * 0.75f
+
         val wall2X = screenWidth * 0.55f
         val wall2Top = screenHeight * 0.15f
         val wall2Bottom = screenHeight * 0.85f
+
         val wall3X = screenWidth * 0.78f
         val wall3Bottom = screenHeight * 0.75f
 
         val trapCenter = Offset(wall2X, screenHeight * 0.92f)
         val trapRadius = 70f
-
-        // Screen boundary limits
-        if (ballX - radius < 0f) {
-            onUpdateX(radius)
-            onStopX()
-        } else if (ballX + radius > screenWidth) {
-            onUpdateX(screenWidth - radius)
-            onStopX()
-        }
-
-        if (ballY - radius < 0f) {
-            onUpdateY(radius)
-            onStopY()
-        } else if (ballY + radius > screenHeight) {
-            onUpdateY(screenHeight - radius)
-            onStopY()
-        }
 
         // Collision with Wall 1 (x = wall1X, y from 0 to wall1Bottom)
         if (kotlin.math.abs(ballX - wall1X) <= radius && ballY <= wall1Bottom) {
@@ -145,7 +127,7 @@ object Level3 {
             onStopX()
         }
 
-        // Collision with Wall 2
+        // Collision with Wall (Floating wall)
         // middle wall: x = wall2X, y between wall2Top and wall2Bottom
         if (kotlin.math.abs(ballX - wall2X) <= radius && ballY >= wall2Top && ballY <= wall2Bottom) {
             if (ballX < wall2X) {
@@ -168,6 +150,7 @@ object Level3 {
         }
 
         // Loss condition: Larger Hole trap
+        // When the ball touches the trap i would count as falling into the trap
         val distanceToTrap = (Offset(ballX, ballY) - trapCenter).getDistance()
         if (distanceToTrap <= radius + trapRadius && !hasLost && !hasWon) {
             onLossState()

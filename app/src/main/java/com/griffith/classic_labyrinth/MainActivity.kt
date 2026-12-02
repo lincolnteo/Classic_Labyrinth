@@ -74,9 +74,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
 // Main menu UIs
-@Preview(showSystemUi = true)
 @Composable
 fun MainMenuScreen(
     levelText: String = "1",

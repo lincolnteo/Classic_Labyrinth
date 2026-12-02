@@ -42,7 +42,6 @@ class EndGameActivity : ComponentActivity() {
         val objective = intent.getStringExtra("EXTRA_OBJECTIVE") ?: "NOT FOUND"
         val rewards = intent.getIntExtra("EXTRA_REWARDS", 200)
         val xpReward = intent.getIntExtra("EXTRA_XP_REWARD", 100)
-        val currentXp = intent.getIntExtra("EXTRA_CURRENT_XP", 150)
         val completionTime = intent.getStringExtra("EXTRA_TIME") ?: "NOT FOUND"
         val personalBest = intent.getStringExtra("EXTRA_PERSONAL_BEST") ?: "NO RECORD"
 

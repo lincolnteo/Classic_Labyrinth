@@ -37,8 +37,10 @@ object SoundManager {
 
         // Setup SoundPool for FX so it wont cut off the audio
         if (soundPool == null) {
-            val audioAttributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)// identify audio as game sound
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()// marks it as short UI feedback
+            val audioAttributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)// identify audio as game sound
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()// marks it as short UI feedback
 
             soundPool = SoundPool.Builder().setMaxStreams(5) // Max simultaneous sounds
                 .setAudioAttributes(audioAttributes).build()
@@ -66,6 +68,7 @@ object SoundManager {
         val volume = masterVolume * fxVolume
         soundPool?.play(clickSoundId, volume, volume, 1, 0, 1f)
     }
+
     // Plays the loss sound effect
     fun playLoss() {
         val volume = masterVolume * fxVolume
@@ -77,8 +80,8 @@ object SoundManager {
         val volume = masterVolume * fxVolume
         soundPool?.play(victorySoundId, volume, volume, 1, 0, 1f)
     }
-    //Pauses the background music
 
+    //Pauses the background music
     fun pauseMusic() {
         if (bgPlayer?.isPlaying == true) {
             bgPlayer?.pause()
@@ -86,14 +89,12 @@ object SoundManager {
     }
 
     // Resumes the background music from where it left off
-
     fun resumeMusic() {
         bgPlayer?.start()
     }
 
     //applies the current volume settings to the playing music
     // call this whenever the user adjusts in the settings
-
     fun updateVolumes() {
         bgPlayer?.setVolume(masterVolume * musicVolume, masterVolume * musicVolume)
     }

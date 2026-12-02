@@ -14,11 +14,7 @@ data class LevelDetails(
     val objective: String = "Collect all tokens",
     val traps: Int = 0
 )
-
-/**
- * Manager object for reading and writing CSV files (player_setting.csv and shop.csv)
- * to keep the activity files clean and organized.
- */
+// Manager object for reading and writing csv files
 object CsvManager {
     // ---------------------------- SHOPS CSV -----------------------------------
     // get and create the writable shop.csv file in internal storage

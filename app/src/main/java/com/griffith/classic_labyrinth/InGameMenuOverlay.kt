@@ -17,7 +17,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 @Composable
-// invoke Callback
+// parameter to get data needed for the function
+// in this case getting the explicit intents as parameter
 fun InGameMenuOverlay(
     onResume: () -> Unit, onSettings: () -> Unit, onMainMenu: () -> Unit, onExit: () -> Unit
 ) {

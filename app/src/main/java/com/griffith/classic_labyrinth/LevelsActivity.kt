@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
@@ -46,7 +45,7 @@ class LevelsActivity : ComponentActivity() {
         SoundManager.resumeMusic()
         levelDetailsState = CsvManager.loadAllLevelDetails(this)
     }
-    // pause music when app is minimize, but keep playing if switching between activities
+    // pause music when app is minimized, but keep playing if switching between activities
     override fun onPause() {
         super.onPause()
         if (!SoundManager.isSwitchingScreens) {
@@ -54,8 +53,6 @@ class LevelsActivity : ComponentActivity() {
         }
     }
 }
-
-@Preview(showSystemUi = true)
 @Composable
 fun LevelsScreen(levelDetailsMap: Map<Int, LevelDetails> = emptyMap()) {
     // Get context and cast to Activity so we can use activity?.finish() to close the screen
